@@ -1,0 +1,13 @@
+# Arquivos e binários compilados pelo Cargo
+/target/
+
+# Arquivo de lock de dependências (padrão para projetos de biblioteca/crates)
+Cargo.lock
+
+# Arquivos de ambiente e IDEs
+.env
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
