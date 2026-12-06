@@ -57,7 +57,7 @@ rust-mlp-engine/
 Clone the repository and execute the included XOR example:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/rust-mlp-engine.git
+git clone https://github.com/jp-snsilva/rust-mlp-engine.git
 cd rust-mlp-engine
 cargo run --example xor
 ```
