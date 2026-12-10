@@ -13,11 +13,11 @@ fn main(){
         (&[1.0, 1.0], &[0.0]),
     ];
 
-    let rate = 0.5;
-    let epochs = 15_000;
+    let rate = 0.01;
+    let epochs = 5_000;
 
     for _ in 0..epochs{
-        net.train_batch(&dataset, rate);
+        net.train_batch_adam(&dataset, rate);
     }
 
     println!("=== XOR GATE RESULT ===");
