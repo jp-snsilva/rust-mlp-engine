@@ -20,11 +20,11 @@ fn main(){
         net.train_batch(&dataset, rate);
     }
 
-    println!("=== RESULTADO DA PORTA XOR ===");
+    println!("=== XOR GATE RESULT ===");
     for &(inputs, targets) in &dataset {
         let pred = net.predict(inputs)[0];
         let class = if pred > 0.85 { 1 } else { 0 };
         println!(
-            "In: ({}, {}) | Esperado: {} | Pred: {:.4} -> {}",inputs[0], inputs[1], targets[0], pred, class);
+            "In: ({}, {}) | Expected: {} | Pred: {:.4} -> {}",inputs[0], inputs[1], targets[0], pred, class);
     }
 }
