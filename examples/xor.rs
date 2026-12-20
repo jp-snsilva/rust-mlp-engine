@@ -1,30 +1,47 @@
+use rust_mlp_engine::*;
+use std::time::Instant;
 
-use rust_mlp_engine::neuralnetwork::Network;
-
-
-fn main(){
-
-    let mut net = Network::new(&[2, 8, 8, 1]);
-
-    let dataset: [(&[f32], &[f32]); 4] = [
-        (&[0.0, 0.0], &[0.0]),
-        (&[1.0, 0.0], &[1.0]),
-        (&[0.0, 1.0], &[1.0]),
-        (&[1.0, 1.0], &[0.0]),
+fn main() {
+    let dataset = vec![
+        Data::new(&[0.0, 0.0], &[0.0]),
+        Data::new(&[0.0, 1.0], &[1.0]),
+        Data::new(&[1.0, 0.0], &[1.0]),
+        Data::new(&[1.0, 1.0], &[0.0]),
     ];
 
-    let rate = 0.01;
-    let epochs = 5_000;
+    let model = Sequential::new(2, 29)
+        .linear_with(2, WeightsInit::Xavier)
+        .sigmoid()
+        .linear(1)
+        .sigmoid();
 
-    for _ in 0..epochs{
-        net.train_batch_adam(&dataset, rate);
-    }
+    let epochs = 10_000;
+    let optimizer = BGD::new(1.0);
 
-    println!("=== XOR GATE RESULT ===");
-    for &(inputs, targets) in &dataset {
-        let pred = net.predict(inputs)[0];
-        let class = if pred > 0.85 { 1 } else { 0 };
+    let start = Instant::now();
+    let (model, history) = Trainer::new(model, optimizer, MSE)
+        .batch_size(4)
+        .log_every(epochs / 20)
+        .fit(&dataset, epochs, 29);
+    let elapsed = start.elapsed();
+    let final_loss = *history.last().unwrap();
+
+    println!();
+    model
+        .report(
+            "RUST-MLP-ENGINE EVALUATION REPORT",
+            epochs,
+            dataset.len(),
+            elapsed,
+            final_loss,
+        )
+        .print();
+
+    for sample in &dataset {
+        let pred = model.forward(&sample.input);
         println!(
-            "In: ({}, {}) | Expected: {} | Pred: {:.4} -> {}",inputs[0], inputs[1], targets[0], pred, class);
+            "[{:.0}, {:.0}] -> target={:.1} | pred={:.4}",
+            sample.input[0], sample.input[1], sample.target[0], pred[0]
+        );
     }
 }
